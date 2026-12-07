@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteSnap — Turn any text into viral social quote cards</title>
+<meta name="description" content="Paste a quote, a post, or a hook. Pick a theme and a size. Export a razor-sharp 2× PNG in seconds — right in your browser. No signup, no uploads.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://enoch1000.github.io/quotesnap/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuoteSnap">
+<meta property="og:title" content="QuoteSnap — Turn any text into viral social quote cards">
+<meta property="og:description" content="Text in, scroll-stopping card out. 18 themes, 4 formats, 2160px PNG exports. 100% in your browser.">
+<meta property="og:url" content="https://enoch1000.github.io/quotesnap/">
+<meta property="og:image" content="https://enoch1000.github.io/quotesnap/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuoteSnap — Turn any text into viral social quote cards">
+<meta name="twitter:description" content="Text in, scroll-stopping card out. 18 themes, 4 formats, 2160px PNG exports. 100% in your browser.">
+<meta name="twitter:image" content="https://enoch1000.github.io/quotesnap/assets/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Cpath d='M26 18h-6a6 6 0 0 0-6 6v8h10v-8h-4a1 1 0 0 1 1-1h5zm18 0h-6a6 6 0 0 0-6 6v8h10v-8h-4a1 1 0 0 1 1-1h5z' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#editor">Skip to editor</a>
+<noscript><p style="margin:0;padding:14px 24px;background:#3b0764;color:#fff;text-align:center;font-size:14px">QuoteSnap renders your card in the browser, so it needs JavaScript enabled. No data is sent anywhere.</p></noscript>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="QuoteSnap home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9.7 6.2C7 7.4 5.3 9.9 5.3 13v5.2h5.6V13H8.2c0-1.8.7-3.2 2.4-4.1L9.7 6.2Zm9.2 0C16.2 7.4 14.5 9.9 14.5 13v5.2h5.6V13h-2.7c0-1.8.7-3.2 2.4-4.1L18.9 6.2Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">QuoteSnap</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#editor">Editor</a>
+      <a href="#themes">Themes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/enoch1000/quotesnap" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" id="header-pro" data-open-pro>Unlock Pro</button>
+      <a class="btn btn-primary btn-sm" href="#editor">Create a card</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span>100% in your browser · no signup · no uploads</p>
+        <h1>Turn any text into a <span class="grad">quote card</span> people actually share.</h1>
+        <p class="lede">Paste a quote, a post, or a hook. Choose a theme and a size. Export a razor-sharp 2× PNG in seconds — no design skills, no account, no waiting on a server.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#editor">Open the editor</a>
+          <a class="btn btn-ghost btn-lg" href="#pricing">Pro — $9 once <span class="arrow">→</span></a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>18</strong><span>themes</span></li>
+          <li><strong>4</strong><span>formats</span></li>
+          <li><strong>2160px</strong><span>exports</span></li>
+          <li><strong>0</strong><span>servers</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-frame">
+          <canvas id="showcase" width="640" height="640" aria-label="Example quote card"></canvas>
+          <div class="hero-card-meta">
+            <span id="showcase-theme">Editorial</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-section" id="editor">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The editor</p>
+          <h2>Type. Style. Export.</h2>
+        </div>
+        <p class="section-sub">Everything renders live on a canvas in your browser. What you see is exactly what downloads.</p>
+      </div>
+
+      <div class="studio">
+        <div class="panel controls" aria-label="Card controls">
+
+          <div class="field">
+            <label for="quote">Your text</label>
+            <textarea id="quote" rows="5" maxlength="420" spellcheck="false" placeholder="Paste a quote, a post, or a hook…"></textarea>
+            <div class="field-foot">
+              <span id="char-count" class="hint">0 / 420</span>
+              <button class="link-btn" id="btn-clear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="author">Name</label>
+              <input id="author" type="text" maxlength="40" placeholder="Ada Lovelace" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="handle">Handle</label>
+              <input id="handle" type="text" maxlength="30" placeholder="@ada" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="ratio-label-chips">Format</span>
+            <div class="chips" id="ratio-chips" role="group" aria-labelledby="ratio-label-chips"></div>
+          </div>
+
+          <div class="field" id="themes">
+            <div class="label-row">
+              <span class="label">Theme</span>
+              <span class="hint" id="theme-hint">3 free · 15 pro</span>
+            </div>
+            <div class="theme-grid" id="theme-grid" role="group" aria-label="Themes"></div>
+          </div>
+
+          <div class="field">
+            <div class="label-row"><span class="label">Typeface</span></div>
+            <div class="chips" id="font-chips" role="group" aria-label="Typeface"></div>
+          </div>
+
+          <div class="field">
+            <span class="label">Align</span>
+            <div class="chips" id="align-chips" role="group" aria-label="Text alignment"></div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="scale">Text size</label>
+              <span class="hint" id="scale-value">100%</span>
+            </div>
+            <input id="scale" type="range" min="70" max="120" step="5" value="100">
+          </div>
+
+          <div class="field pro-field">
+            <div class="label-row">
+              <span class="label">Branding</span>
+              <span class="pill pill-pro">Pro</span>
+            </div>
+            <div class="brand-row">
+              <label class="color-chip" title="Custom accent color">
+                <input type="color" id="brand-color" value="#8b5cf6" aria-label="Custom accent color">
+                <span>Accent</span>
+              </label>
+              <button class="btn btn-ghost btn-sm" id="btn-avatar" type="button">Upload avatar</button>
+              <button class="btn btn-ghost btn-sm" id="btn-avatar-clear" type="button" hidden>Remove</button>
+              <input type="file" id="avatar-input" accept="image/png,image/jpeg,image/webp" hidden>
+            </div>
+          </div>
+
+          <button class="btn btn-hooks" id="btn-hooks" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/></svg>
+            50 viral hook templates
+            <span class="pill pill-pro">Pro</span>
+          </button>
+
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="preview-head">
+            <span id="ratio-label">1:1 · Instagram / Threads</span>
+            <span class="hint">PNG · 2× retina</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="preview" width="640" height="640" aria-label="Card preview"></canvas>
+          </div>
+          <div class="preview-actions">
+            <button class="btn btn-primary" id="btn-download" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download PNG
+            </button>
+            <button class="btn btn-ghost" id="btn-copy" type="button">Copy image</button>
+            <button class="btn btn-ghost btn-icon" id="btn-shuffle" type="button" title="Shuffle theme" aria-label="Shuffle theme">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 7h3.5c1.5 0 2.5.7 3.4 2l2.2 4c.9 1.3 1.9 2 3.4 2H20m0 0-2.5-2.5M20 15l-2.5 2.5M4 17h3.5c1.5 0 2.5-.7 3.4-2l.6-1.1M14 9l.6-1c.9-1.3 1.9-2 3.4-2H20m0 0-2.5-2.5M20 6l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="preview-note" id="preview-note">Free plan adds a small “made with QuoteSnap” mark.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M13.5 2.5 4.8 13.6h5.4l-.7 7.9 8.7-11.1h-5.4l.7-7.9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Instant, offline-friendly</h3>
+          <p>Every pixel is drawn locally with the Canvas API. No accounts, no queues, no API keys — the editor opens before you finish typing.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 8.5V5.6A1.6 1.6 0 0 1 5.6 4h2.9M15.5 4h2.9A1.6 1.6 0 0 1 20 5.6v2.9M20 15.5v2.9a1.6 1.6 0 0 1-1.6 1.6h-2.9M8.5 20H5.6A1.6 1.6 0 0 1 4 18.4v-2.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>Crisp at any size</h3>
+          <p>Exports render at 2× retina, up to 2160px on the long edge, so text stays razor sharp on X, Instagram, Threads and LinkedIn.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="m12 3.6 2.2 5.6 5.9.5-4.5 3.8 1.4 5.8L12 16.2l-5 3.1 1.4-5.8-4.5-3.8 5.9-.5L12 3.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Themes that stop the scroll</h3>
+          <p>Editorial serif, glassy gradients, mesh and neon — tuned contrast, balanced type and enough variety to keep your feed from looking templated.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 3 5.5 5.8v5.7c0 4 2.7 7.5 6.5 8.8 3.8-1.3 6.5-4.8 6.5-8.8V5.8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.2 11.9 2 2 3.6-3.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Private by design</h3>
+          <p>Your words and images never leave your device. There is no backend, no analytics script, and nothing to leak.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head center">
+        <div>
+          <p class="kicker">Pricing</p>
+          <h2>Free forever. Pro for $9, once.</h2>
+        </div>
+        <p class="section-sub">No subscription, no account, no “per seat”. Pay once, keep the key, use it on any device.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card">
+          <header>
+            <h3>Free</h3>
+            <p class="price">$0<span>/forever</span></p>
+            <p class="price-sub">For trying it on tonight’s post.</p>
+          </header>
+          <ul class="price-list">
+            <li>3 clean presets</li>
+            <li>All 4 formats (1:1, 4:5, 16:9, 9:16)</li>
+            <li>Unlimited 2× retina PNG exports</li>
+            <li>Small “made with QuoteSnap” mark</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#editor">Start creating</a>
+        </article>
+
+        <article class="price-card featured">
+          <span class="ribbon">Launch price</span>
+          <header>
+            <h3>Pro</h3>
+            <p class="price">$9<span> once</span></p>
+            <p class="price-sub">For people who post every day.</p>
+          </header>
+          <ul class="price-list">
+            <li><strong>15 premium themes</strong> — gradients, mesh, editorial, neon</li>
+            <li><strong>50 viral hook templates</strong>, one click to insert</li>
+            <li>Watermark removed</li>
+            <li>Custom brand accent color</li>
+            <li>Avatar upload on every card</li>
+            <li>Lifetime updates · works on any device</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-open-pro>Unlock Pro — $9</button>
+          <p class="price-foot">Secure checkout via Gumroad · instant license key</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap faq-inner">
+      <div>
+        <p class="kicker">FAQ</p>
+        <h2>Small print, short.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No. QuoteSnap has no sign-up and no login. Open the page and start typing — your draft is saved in your own browser.</p>
+        </details>
+        <details>
+          <summary>Where are my images and text stored?</summary>
+          <p>In your browser only. Nothing is uploaded, and there is no server that could store it. Clearing site data clears your draft.</p>
+        </details>
+        <details>
+          <summary>How does Pro work?</summary>
+          <p>Pro is a one-time $9 purchase on Gumroad. You get a license key by email; paste it into the unlock dialog and this browser turns Pro. Keep the key for your other devices.</p>
+        </details>
+        <details>
+          <summary>Can I use the cards commercially?</summary>
+          <p>Yes. The cards you export are yours — use them in posts, ads, newsletters and client work. The only restriction is reselling the app itself (see the MIT license).</p>
+        </details>
+        <details>
+          <summary>Why is it free?</summary>
+          <p>The free tier is the honest demo: three presets, full resolution, unlimited exports. Pro exists for people who want the full theme library and no watermark.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9.7 6.2C7 7.4 5.3 9.9 5.3 13v5.2h5.6V13H8.2c0-1.8.7-3.2 2.4-4.1L9.7 6.2Zm9.2 0C16.2 7.4 14.5 9.9 14.5 13v5.2h5.6V13h-2.7c0-1.8.7-3.2 2.4-4.1L18.9 6.2Z" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <p class="footer-name">QuoteSnap</p>
+        <p class="footer-tag">Made for people who ship.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#editor">Editor</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/enoch1000/quotesnap" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/enoch1000/quotesnap/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </nav>
+    <p class="footer-fine">© <span id="year">2026</span> QuoteSnap · Built with vanilla JS, no trackers.</p>
+  </div>
+</footer>
+
+<!-- Pro unlock modal -->
+<div class="modal" id="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" aria-label="Close" data-close-modal>×</button>
+    <div class="modal-head">
+      <span class="pill pill-pro">Pro</span>
+      <h2 id="pro-title">Unlock the full kit</h2>
+      <p>One payment of <strong>$9</strong>. Every premium theme, all 50 hooks, no watermark, your own branding — forever.</p>
+    </div>
+
+    <ul class="modal-list">
+      <li>15 premium themes</li>
+      <li>50 hook templates</li>
+      <li>Watermark removed</li>
+      <li>Custom accent + avatar</li>
+    </ul>
+
+    <div class="modal-body">
+      <a class="btn btn-primary btn-block" id="btn-buy" href="https://gumroad.com/l/quotesnap" target="_blank" rel="noopener">Get a license key — $9</a>
+
+      <div class="divider"><span>already have a key?</span></div>
+
+      <form id="license-form" autocomplete="off">
+        <label for="license-key" class="label">License key</label>
+        <div class="license-row">
+          <input id="license-key" type="text" inputmode="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" maxlength="35" aria-describedby="license-help">
+          <button class="btn btn-primary" type="submit" id="btn-activate">Activate</button>
+        </div>
+        <p class="hint" id="license-help">Your key arrives by email right after checkout.</p>
+        <p class="license-msg" id="license-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <button class="link-btn modal-deactivate" id="btn-deactivate" type="button" hidden>Deactivate Pro on this browser</button>
+  </div>
+</div>
+
+<!-- Hook templates modal -->
+<div class="modal" id="hooks-modal" role="dialog" aria-modal="true" aria-labelledby="hooks-title" hidden>
+  <div class="modal-backdrop" data-close-hooks></div>
+  <div class="modal-card wide">
+    <button class="modal-close" type="button" aria-label="Close" data-close-hooks>×</button>
+    <div class="modal-head">
+      <span class="pill pill-pro">Pro</span>
+      <h2 id="hooks-title">50 viral hook templates</h2>
+      <p>Click one to drop it into the editor, then replace the <code>[brackets]</code> with your own topic.</p>
+    </div>
+    <div class="hook-toolbar">
+      <input type="search" id="hook-search" placeholder="Search hooks…" aria-label="Search hooks">
+      <div class="chips small" id="hook-cats" role="group" aria-label="Hook categories"></div>
+    </div>
+    <div class="hook-list" id="hook-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
